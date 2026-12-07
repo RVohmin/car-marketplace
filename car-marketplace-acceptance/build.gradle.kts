@@ -10,7 +10,7 @@ dependencies {
     val logbackVersion: String by project
     val kotlinLoggingJvmVersion: String by project
     val rabbitVersion: String by project
-    val kafkaVersion: String by project
+    val springframeworkBootVersion: String by project
 
     implementation(kotlin("stdlib"))
 
@@ -24,7 +24,9 @@ dependencies {
     testImplementation("io.kotest:kotest-framework-datatest:$kotestVersion")
     testImplementation("io.kotest:kotest-property:$kotestVersion")
 
-    implementation("org.apache.kafka:kafka-clients:$kafkaVersion")
+    // версия kafka-clients — из BOM Spring Boot 4 (пин убран)
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:$springframeworkBootVersion"))
+    implementation("org.apache.kafka:kafka-clients")
 
     testImplementation("org.testcontainers:testcontainers:$testcontainersVersion")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion")
@@ -39,7 +41,5 @@ var severity: String = "MINOR"
 tasks {
     withType<Test>().configureEach {
         useJUnitPlatform()
-        dependsOn(":car-marketplace-app-spring:dockerBuildImage")
-        dependsOn(":car-marketplace-app-kafka:dockerBuildImage")
     }
 }

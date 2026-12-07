@@ -4,7 +4,6 @@ plugins {
     kotlin("jvm")
     kotlin("plugin.spring")
     kotlin("plugin.serialization")
-    id("com.bmuschko.docker-spring-boot-application")
 }
 
 dependencies {
@@ -17,7 +16,8 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-web") // Controller, Service, etc..
     implementation("org.springframework.boot:spring-boot-starter-websocket") // Controller, Service, etc..
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:$springdocOpenapiUiVersion")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin") // from models to json and Vice versa
+    // Jackson 3 (tools.jackson) — дефолт для Spring Boot 4, версия из BOM
+    implementation("tools.jackson.module:jackson-module-kotlin") // from models to json and Vice versa
     implementation("org.jetbrains.kotlin:kotlin-reflect") // for spring-boot app
     implementation("org.jetbrains.kotlin:kotlin-stdlib") // for spring-boot app
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:${coroutinesVersion}")
@@ -67,13 +67,4 @@ tasks {
 
 tasks.withType<Test> {
     useJUnitPlatform()
-}
-
-docker {
-    springBootApplication {
-        baseImage.set("openjdk:17")
-        ports.set(listOf(8080))
-        images.set(setOf("${project.name}:latest"))
-        jvmArgs.set(listOf("-XX:+UseContainerSupport"))
-    }
 }

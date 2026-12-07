@@ -1,4 +1,5 @@
-import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 plugins {
     kotlin("jvm")
@@ -14,8 +15,22 @@ allprojects {
         maven { url = uri("https://jitpack.io") }
     }
 }
+
 subprojects {
-    tasks.withType<KotlinCompile> {
-        kotlinOptions.jvmTarget = "17"
+    // Toolchain Java 25 (в PATH BellSoft 25.0.x); Kotlin сам берёт jvmTarget из toolchain
+    plugins.withId("org.jetbrains.kotlin.jvm") {
+        extensions.configure<KotlinJvmProjectExtension>("kotlin") {
+            jvmToolchain(25)
+        }
+    }
+    plugins.withId("org.jetbrains.kotlin.multiplatform") {
+        extensions.configure<KotlinMultiplatformExtension>("kotlin") {
+            jvmToolchain(25)
+        }
+    }
+
+    // JUnit 5 (Jupiter) платформой для всех модулей; JUnit 4 в проекте не используется
+    tasks.withType<Test>().configureEach {
+        useJUnitPlatform()
     }
 }

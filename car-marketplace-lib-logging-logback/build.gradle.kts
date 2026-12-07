@@ -12,7 +12,7 @@ dependencies {
     val janinoVersion: String by project
     val datetimeVersion: String by project
 
-    implementation(kotlin("stdlib-jdk8"))
+    implementation(kotlin("stdlib"))
 
     implementation(project(":car-marketplace-lib-logging-common"))
 
@@ -25,5 +25,5 @@ dependencies {
     implementation("org.codehaus.janino:janino:$janinoVersion")
     api("ch.qos.logback:logback-classic:$logbackVersion")
 
-    testImplementation(kotlin("test-junit"))
+    testImplementation(kotlin("test-junit5"))
 }

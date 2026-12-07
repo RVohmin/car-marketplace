@@ -10,5 +10,5 @@ dependencies {
     implementation(project(":car-marketplace-api-v1-jackson"))
     implementation(project(":car-marketplace-common"))
 
-    testImplementation(kotlin("test-junit"))
+    testImplementation(kotlin("test-junit5"))
 }

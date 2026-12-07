@@ -4,9 +4,10 @@ import org.apache.kafka.clients.consumer.ConsumerRecord
 import org.apache.kafka.clients.consumer.MockConsumer
 import org.apache.kafka.clients.consumer.OffsetResetStrategy
 import org.apache.kafka.clients.producer.MockProducer
+import org.apache.kafka.common.Cluster
 import org.apache.kafka.common.TopicPartition
 import org.apache.kafka.common.serialization.StringSerializer
-import org.junit.Test
+import org.junit.jupiter.api.Test
 import ru.vohmin.api.v1.models.*
 import ru.vohmin.marketplace.api.v1.apiV1RequestSerialize
 import ru.vohmin.marketplace.api.v1.apiV1ResponseDeserialize
@@ -18,7 +19,8 @@ class KafkaControllerTest {
     @Test
     fun runKafka() {
         val consumer = MockConsumer<String, String>(OffsetResetStrategy.EARLIEST)
-        val producer = MockProducer<String, String>(true, StringSerializer(), StringSerializer())
+        // kafka-clients 4.x: конструктор MockProducer требует Cluster + Partitioner + сериализаторы
+        val producer = MockProducer<String, String>(Cluster.empty(), true, null, StringSerializer(), StringSerializer())
         val config = AppKafkaConfig()
         val inputTopic = config.kafkaTopicInV1
         val outputTopic = config.kafkaTopicOutV1

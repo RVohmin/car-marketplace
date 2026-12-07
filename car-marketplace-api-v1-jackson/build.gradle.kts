@@ -6,14 +6,15 @@ plugins {
 dependencies {
     val jacksonVersion: String by project
     implementation(kotlin("stdlib"))
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:$jacksonVersion")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:$jacksonVersion")
-    testImplementation(kotlin("test-junit"))
+    // Jackson 3 (tools.jackson) — дефолт для Spring Boot 4
+    implementation("tools.jackson.core:jackson-databind:$jacksonVersion")
+    implementation("tools.jackson.module:jackson-module-kotlin:$jacksonVersion")
+    testImplementation(kotlin("test-junit5"))
 }
 
 sourceSets {
     main {
-        java.srcDir("$buildDir/generate-resources/main/src/main/kotlin")
+        java.srcDir(layout.buildDirectory.dir("generate-resources/main/src/main/kotlin"))
     }
 }
 

@@ -5,7 +5,6 @@ plugins {
 kotlin {
     jvm {}
     linuxX64 {}
-    macosX64 {}
     macosArm64 {}
 
     sourceSets {
@@ -13,7 +12,7 @@ kotlin {
 
         val commonMain by getting {
             dependencies {
-                implementation(kotlin("stdlib-common"))
+                implementation(kotlin("stdlib"))
                 api(project(":car-marketplace-common"))
                 api(project(":car-marketplace-biz"))
 
@@ -34,14 +33,12 @@ kotlin {
         val commonTest by getting {
             dependencies {
                 implementation(kotlin("test"))
-                implementation(kotlin("test-common"))
-                implementation(kotlin("test-annotations-common"))
             }
         }
 
         val jvmMain by getting {
             dependencies {
-                implementation(kotlin("stdlib-jdk8"))
+                implementation(kotlin("stdlib"))
                 api("ch.qos.logback:logback-classic:$logbackVersion")
 
                 // transport models
@@ -55,7 +52,7 @@ kotlin {
 
         val jvmTest by getting {
             dependencies {
-                implementation(kotlin("test-junit"))
+                implementation(kotlin("test-junit5"))
 
             }
         }

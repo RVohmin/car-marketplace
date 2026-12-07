@@ -8,7 +8,6 @@ version = rootProject.version
 kotlin {
     jvm {}
     linuxX64 {}
-    macosX64 {}
     macosArm64 {}
 
     sourceSets {
@@ -16,15 +15,14 @@ kotlin {
 
         val commonMain by getting {
             dependencies {
-                implementation(kotlin("stdlib-common"))
+                implementation(kotlin("stdlib"))
 
                 api("org.jetbrains.kotlinx:kotlinx-datetime:$datetimeVersion")
             }
         }
         val commonTest by getting {
             dependencies {
-                implementation(kotlin("test-common"))
-                implementation(kotlin("test-annotations-common"))
+                implementation(kotlin("test"))
             }
         }
     }

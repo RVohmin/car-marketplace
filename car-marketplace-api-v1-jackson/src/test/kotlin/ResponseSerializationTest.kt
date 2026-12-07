@@ -7,6 +7,8 @@ import kotlin.test.assertEquals
 
 class ResponseSerializationTest {
     private val response = AdCreateResponse(
+        // responseType — дискриминатор @JsonTypeInfo; Jackson 3 материализует его в поле при десериализации
+        responseType = "create",
         requestId = "123",
         ad = AdResponseObject(
             title = "ad title",

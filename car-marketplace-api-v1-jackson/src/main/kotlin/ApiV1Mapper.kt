@@ -1,8 +1,8 @@
 package ru.vohmin.marketplace.api.v1
 
-import com.fasterxml.jackson.databind.DeserializationFeature
-import com.fasterxml.jackson.databind.MapperFeature
-import com.fasterxml.jackson.databind.json.JsonMapper
+import tools.jackson.databind.DeserializationFeature
+import tools.jackson.databind.MapperFeature
+import tools.jackson.databind.json.JsonMapper
 import ru.vohmin.api.v1.models.IRequest
 import ru.vohmin.api.v1.models.IResponse
 

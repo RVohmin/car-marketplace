@@ -1,32 +1,14 @@
 plugins {
     application
     kotlin("jvm")
-    id("com.bmuschko.docker-java-application")
 }
 
 application {
     mainClass.set("ru.vohmin.marketplace.app.kafka.MainKt")
 }
 
-docker {
-    javaApplication {
-        mainClassName.set(application.mainClass.get())
-        baseImage.set("openjdk:17")
-        maintainer.set("(c) Vohmin")
-        ports.set(listOf(8080))
-        val imageName = project.name
-        images.set(
-            listOf(
-                "$imageName:${project.version}",
-                "$imageName:latest"
-            )
-        )
-        jvmArgs.set(listOf("-Xms256m", "-Xmx512m"))
-    }
-}
-
 dependencies {
-    val kafkaVersion: String by project
+    val springframeworkBootVersion: String by project
     val coroutinesVersion: String by project
     val atomicfuVersion: String by project
     val logbackVersion: String by project
@@ -34,7 +16,9 @@ dependencies {
 
     implementation(project(":car-marketplace-app-common"))
 
-    implementation("org.apache.kafka:kafka-clients:$kafkaVersion")
+    // версия kafka-clients — из BOM Spring Boot 4 (пин убран)
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:$springframeworkBootVersion"))
+    implementation("org.apache.kafka:kafka-clients")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutinesVersion")
     implementation("org.jetbrains.kotlinx:atomicfu:$atomicfuVersion")
 
@@ -51,5 +35,5 @@ dependencies {
 
     implementation(project(":car-marketplace-lib-logging-logback"))
 
-    testImplementation(kotlin("test-junit"))
+    testImplementation(kotlin("test-junit5"))
 }

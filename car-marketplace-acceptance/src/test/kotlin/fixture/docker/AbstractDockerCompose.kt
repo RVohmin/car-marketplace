@@ -35,7 +35,6 @@ abstract class AbstractDockerCompose(
                     port,
                 )
             }
-            withLocalCompose(true)
         }
 
     override fun start() {

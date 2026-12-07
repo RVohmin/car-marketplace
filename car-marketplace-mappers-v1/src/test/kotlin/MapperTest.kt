@@ -1,4 +1,4 @@
-import org.junit.Test
+import org.junit.jupiter.api.Test
 import ru.vohmin.api.v1.models.*
 import ru.vohmin.marketplace.common.MkplContext
 import ru.vohmin.marketplace.common.models.*
